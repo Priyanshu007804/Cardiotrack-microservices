@@ -33,9 +33,21 @@ pipeline {
             steps {
                 dir('patient-service') {
                     script {
-                        def scannerHome = tool 'SonarScanner'
+                        def scannerHome = tool(
+                            name: 'SonarScanner',
+                            type: 'hudson.plugins.sonar.SonarRunnerInstallation'
+                        )
+
+                        echo "SonarScanner Home: ${scannerHome}"
+
+                        
 
                         withSonarQubeEnv('SonarQube-CardioTrack') {
+
+                            sh """
+                                echo "Checking SonarScanner installation..."
+                                ls -la "${scannerHome}/bin/"
+                            """
 
                            sh """
                             \${scannerHome}/bin/sonar-scanner \\
