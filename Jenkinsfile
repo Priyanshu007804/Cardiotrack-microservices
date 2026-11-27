@@ -42,23 +42,17 @@ pipeline {
 
                         
 
-                        withSonarQubeEnv('SonarQube-CardioTrack') {
-
-                            sh """
-                                echo "Checking SonarScanner installation..."
-                                ls -la "${scannerHome}/bin/"
-                            """
-
-                            sh """
-                                ${scannerHome}/bin/sonar-scanner \\
-                                -Dsonar.projectKey=${SONAR_PROJECT_KEY} \\
-                                -Dsonar.projectName="CardioTrack Patient Service" \\
-                                -Dsonar.sources=src/main/java \\
-                                -Dsonar.tests=src/test/java \\
-                                -Dsonar.java.binaries=target/classes \\
-                                -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
-                            """
-                        }
+                       withSonarQubeEnv('SonarQube-CardioTrack') {
+                        sh """
+                            "${scannerHome}/bin/sonar-scanner" \
+                            -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
+                            -Dsonar.projectName="CardioTrack Patient Service" \
+                            -Dsonar.sources=src/main/java \
+                            -Dsonar.tests=src/test/java \
+                            -Dsonar.java.binaries=target/classes \
+                            -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+                        """
+                    }
                     }
                 }
             }
