@@ -24,7 +24,7 @@ pipeline {
             steps {
                 dir('patient-service') {
                     echo 'Building Patient Service...'
-                    sh 'mvn -B clean verify'
+                    sh './mvnw -B clean verify'
                 }
             }
         }
