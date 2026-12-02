@@ -68,12 +68,19 @@ pipeline {
     }
 
     post {
-        success {
-            echo 'CardioTrack pipeline completed successfully!'
-        }
-
-        failure {
-            echo 'Pipeline failed. Check the Jenkins console output.'
-        }
+    always {
+        junit(
+            testResults: 'patient-service/target/surefire-reports/*.xml',
+            allowEmptyResults: true
+        )
     }
+
+    success {
+        echo 'CardioTrack pipeline completed successfully!'
+    }
+
+    failure {
+        echo 'Pipeline failed. Check the Jenkins console output.'
+    }
+}
 }
